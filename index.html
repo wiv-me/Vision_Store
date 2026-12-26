@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c8102e">
+  <title>VISION | Fashion & Footwear | VISION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VISION home">VISION<span>★</span></a>
+    <form class="search" id="searchForm"><span>⌕</span><input id="searchInput" type="search" placeholder="Search VISION" aria-label="Search products"><button type="submit">Search</button></form>
+    <div class="header-actions">
+      <button class="icon-btn" id="openCart" aria-label="Open cart">🛒 <b id="cartCount">0</b></button>
+      <button class="admin-link" id="adminOpen"></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>SHOP CATEGORIES</h3>
+      <button class="category active" data-category="All">See all products</button>
+      <button class="category" data-category="Women">Women</button>
+      <button class="category" data-category="Men">Men</button>
+      <button class="category" data-category="Jeans">Jeans</button>
+      <button class="category" data-category="Tops">Tops & Shirts</button>
+      <button class="category" data-category="Shoes">Shoes & Kicks</button>
+      <button class="category" data-category="Accessories">Accessories</button>
+      <div class="sidebar-note"><strong>VISION STYLE</strong><p>Find your fit. Own your look.</p></div>
+    </aside>
+
+    <section class="content">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">NEW SEASON · NEW ENERGY</p>
+          <h1>Dress like<br><em>you mean it.</em></h1>
+          <p>Fresh fits, everyday essentials and kicks for every kind of style.</p>
+          <button class="primary-btn" id="shopNow">SHOP COLLECTION</button>
+        </div>
+        <div class="hero-art"><div class="hero-circle"></div><div class="hero-word">V.</div><div class="hero-caption">STYLE<br>WITHOUT<br>LIMITS</div></div>
+      </section>
+
+      <div class="section-heading">
+        <div><p class="eyebrow">THE VISION EDIT</p><h2 id="sectionTitle">Shop the collection</h2></div>
+        <select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest first</option></select>
+      </div>
+
+      <div class="chips" id="mobileCategories">
+        <button class="chip active" data-category="All">All</button><button class="chip" data-category="Women">Women</button><button class="chip" data-category="Men">Men</button><button class="chip" data-category="Jeans">Jeans</button><button class="chip" data-category="Tops">Tops</button><button class="chip" data-category="Shoes">Shoes</button><button class="chip" data-category="Accessories">Accessories</button>
+      </div>
+      <div class="results-line"><span id="resultCount">Products</span><span>Ghana · Prices in GH₵</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>✦</div><h3>No products found</h3><p>Try another search or category.</p><button class="outline-btn" id="resetFilters">Show all products</button></div>
+
+      <section class="promo-strip"><div><p class="eyebrow">YOUR STYLE, YOUR RULES</p><h2>Good fits.<br>Good energy.</h2><p>Explore everyday looks and standout pieces.</p></div><div class="promo-mark">V<span>★</span></div></section>
+    </section>
+  </main>
+
+  <nav class="mobile-nav">
+    <button class="nav-item selected" id="navHome"><span>⌂</span>Home</button>
+    <button class="nav-item" id="navCategories"><span>▦</span>Categories</button>
+    <button class="nav-item" id="navCart"><span>🛒</span>Cart <small id="navCartCount">0</small></button>
+    <button class="nav-item" id="navAccount"><span>♙</span>Account</button>
+  </nav>
+
+  <div class="overlay hidden" id="productOverlay">
+    <section class="modal product-modal">
+      <button class="close" data-close="productOverlay">×</button>
+      <div id="productDetails"></div>
+    </section>
+  </div>
+
+  <div class="overlay hidden" id="cartOverlay">
+    <section class="drawer">
+      <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart</h2></div><button class="close" data-close="cartOverlay">×</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-bottom"><div class="total-row"><span>Subtotal</span><strong id="cartTotal">GH₵0.00</strong></div><p class="small-muted">Delivery fee, if any, will be confirmed before fulfilment.</p><button class="primary-btn full" id="checkoutBtn">PROCEED TO ORDER</button></div>
+    </section>
+  </div>
+
+  <div class="overlay hidden" id="checkoutOverlay">
+    <section class="modal checkout-modal">
+      <button class="close" data-close="checkoutOverlay">×</button>
+      <p class="eyebrow">ALMOST YOURS</p><h2>Complete your order</h2>
+      <form id="checkoutForm" class="stack-form">
+        <label>Full name<input required name="name" placeholder="Your name"></label>
+        <label>Phone number<input required name="phone" type="tel" placeholder="e.g. 024 000 0000"></label>
+        <label>Delivery method<select name="method"><option>Delivery</option><option>Pickup</option></select></label>
+        <label>Delivery / pickup location<textarea name="location" rows="2" placeholder="Enter your area or preferred pickup point" required></textarea></label>
+        <label>Payment preference<select name="payment"><option>Mobile Money (confirm details with seller)</option><option>Cash on delivery / pickup</option><option>Other - discuss with seller</option></select></label>
+        <button class="primary-btn full" type="submit">SEND ORDER VIA WHATSAPP</button>
+        <p class="small-muted">Your order will be sent to the store through WhatsApp. Payment is arranged with the seller.</p>
+      </form>
+    </section>
+  </div>
+
+  <div class="overlay hidden" id="adminOverlay">
+    <section class="modal admin-modal">
+      <button class="close" data-close="adminOverlay">×</button>
+      <div id="adminContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <footer><a class="brand footer-brand" href="#">VISION<span>★</span></a><p>Fashion for every day. © <a class="owner">Created By </a>WhoisVision.</p><button id="footerAdmin">Store owner access</button></footer>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
